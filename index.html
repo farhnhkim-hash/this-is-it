@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Iman Irene 🤍</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ffd1dc, #ffffff);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background: white;
+  width: 90%;
+  max-width: 450px;
+  padding: 26px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+  animation: fadeIn 0.8s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  margin-bottom: 12px;
+  color: #ff85a2;
+}
+
+p {
+  line-height: 1.6;
+  font-size: 15px;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  background: #ff85a2;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #ff5e78;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Slow reveal animation */
+#finalText span {
+  opacity: 0;
+  display: inline-block;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  margin-bottom: 4px;
+}
+#finalText span.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+  <h1 class="float">Hii 🤍</h1>
+  <p>Enter your name first</p>
+  <input id="nameInput" placeholder="Your name..." />
+  <button onclick="goToQuestion()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container hidden" id="page2">
+  <h1 id="nameTitle"></h1>
+  <p><strong>will you truly accept me nowww</strong></p>
+  <button onclick="goToMessage()">Yes</button>
+  <button onclick="goToMessage()">Yes</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container hidden" id="page3">
+  <h1 class="float">🤍</h1>
+  <p id="finalText"></p>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://files.catbox.moe/6m6y9g.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let userName = "";
+
+function goToQuestion() {
+  const name = document.getElementById("nameInput").value.trim();
+  if (!name) {
+    alert("Please enter your name 🤍");
+    return;
+  }
+  userName = name;
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+  document.getElementById("nameTitle").innerText = "Hey " + userName + " 🤍";
+}
+
+function goToMessage() {
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page3").classList.remove("hidden");
+
+  const music = document.getElementById("bgMusic");
+  music.play();
+
+  const message = `
+helloo, buat apaa tuu HAHAHAHA 🤍
+
+Just want to let you know how much you meant to me.
+
+I don't say this much but HAHHAAHA thank youu for everything, even though it’s only been a short time as partners hehe. But even before, when we were still close as friends, for your love, your effort, and how you chose me to stay with you and be a person you put your trust in, thank you for everything, Iman Irene.
+
+Remember when we talked for hours, sometimes about random things, sometimes deep things? I truly appreciate all of our memories together.
+
+I still think about how you always ask about me and my days, and sometimes try to get to know me better. It’s such a small thing, but it makes me feel cared for. I really appreciate how thoughtful you are.
+
+We’ve had misunderstandings before, but you always chose to talk about them with me. That’s something I also love so much about you.
+
+From our first moment together until now, every memory with you means something to me.
+
+If I ever had to choose someone again (especially you asking), I’d choose you every damn time.
+`;
+
+  const finalText = document.getElementById("finalText");
+  finalText.innerHTML = "";
+
+  const lines = message.split("\n").filter(l => l.trim() !== "");
+  let delay = 0;
+
+  lines.forEach((line) => {
+    const span = document.createElement("span");
+    span.textContent = line;
+    finalText.appendChild(span);
+    finalText.appendChild(document.createElement("br"));
+    setTimeout(() => {
+      span.classList.add("show");
+    }, delay);
+    delay += 800; // 0.8s between each line
+  });
+}
+</script>
+
+</body>
+</html>
